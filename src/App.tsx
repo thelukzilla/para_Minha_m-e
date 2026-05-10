@@ -6,7 +6,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { slides } from "./phrases";
-import { Heart } from "lucide-react";
+import { Heart, ArrowRight } from "lucide-react";
 
 export default function App() {
   const [index, setIndex] = useState(0);
@@ -73,14 +73,15 @@ export default function App() {
       {/* Footer Helper */}
       {!isLast && (
         <motion.div
-          className="absolute bottom-10 left-0 right-0 flex justify-center pointer-events-none"
+          className="absolute bottom-12 left-0 right-0 flex justify-center pointer-events-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
+          transition={{ delay: 1, duration: 1 }}
         >
-          <span className="text-gray-400/80 text-sm md:text-base font-sans animate-pulse tracking-widest uppercase">
-            Clique para continuar
-          </span>
+          <div className="bg-white/60 backdrop-blur-md text-gray-800 px-6 py-3 md:px-8 md:py-4 rounded-full text-base md:text-xl font-sans font-medium shadow-md flex items-center gap-3 animate-bounce border border-white/40">
+            <span>Toque na tela para continuar</span>
+            <ArrowRight className="w-5 h-5" />
+          </div>
         </motion.div>
       )}
     </motion.div>
